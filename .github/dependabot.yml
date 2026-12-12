@@ -7,6 +7,10 @@ updates:
       interval: "weekly"
       day: "monday"
       time: "04:00"
+    # Dependabot proposes a release only after it is public for 7 days. Most malicious releases are
+    # removed from the registry in that time. Security updates ignore the cooldown.
+    cooldown:
+      default-days: 7
     commit-message:
       prefix: "chore(deps)"
       include: "scope"
@@ -22,6 +26,8 @@ updates:
     directory: "/"
     schedule:
       interval: "monthly"
+    cooldown:
+      default-days: 7
     commit-message:
       prefix: "ci"
       include: "scope"
